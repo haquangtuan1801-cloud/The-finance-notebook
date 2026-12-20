@@ -1,0 +1,215 @@
+:root {
+  --ease-out: cubic-bezier(.22, .65, .3, 1);
+  --ease-ui: cubic-bezier(.25, .65, .3, 1);
+  --ui-time: 220ms;
+}
+
+.reading-progress {
+  position: fixed;
+  z-index: 14;
+  inset: 0 0 auto;
+  height: 2px;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: var(--accent);
+  pointer-events: none;
+}
+.masthead, .sheet-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background-color: var(--page);
+  transition: background-color 300ms, box-shadow 300ms, border-color 300ms;
+}
+:is(.masthead, .sheet-masthead).has-scrolled {
+  background-color: var(--nav);
+  box-shadow: 0 5px 20px var(--shadow);
+  border-color: var(--rule);
+}
+@supports (backdrop-filter: blur(10px)) {
+  :is(.masthead, .sheet-masthead).has-scrolled {
+    background-color: var(--glass);
+    backdrop-filter: blur(10px);
+  }
+}
+.site-nav a, .footer-links a { position: relative; }
+.site-nav a::after, .footer-links a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -.22rem;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms var(--ease-ui);
+}
+.site-nav a[aria-current], .article-toc a[aria-current] { color: var(--accent); }
+.site-nav a[aria-current]::after,
+:is(.site-nav, .footer-links) a:focus-visible::after { transform: scaleX(1); }
+.article-toc a {
+  position: relative;
+  transition: color var(--ui-time), transform var(--ui-time) var(--ease-ui);
+}
+.article-toc a[aria-current] { color: var(--emphasis); }
+.article-toc a[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 .12rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+:is(.button, .text-link, .filters button, .site-nav a, .footer-links a,
+    .language-switch a, .quick-dialog .quick-close, .sheet-control,
+    .article-toc summary, .quick-resources a, textarea) {
+  transition: color var(--ui-time), background-color var(--ui-time),
+    border-color var(--ui-time), text-decoration-color var(--ui-time),
+    box-shadow var(--ui-time), transform var(--ui-time) var(--ease-ui);
+}
+.article-card {
+  transition: border-color 300ms, box-shadow 300ms, transform 300ms var(--ease-ui);
+}
+.article-card h3 { transition: color 250ms; }
+.card-image img { transition: transform 560ms var(--ease-out); }
+:is(.filters button, .button, .sheet-control, .quick-dialog .quick-close):active:not(:disabled),
+.language-switch a:active { transform: translateY(1px) scale(.985); }
+:is(.text-link, .footer-links a, .site-nav a, .article-toc a):active { color: var(--ink); }
+.article-grid .article-card:focus-within { border-color: var(--accent); }
+.article-card a:focus-visible h3, .article-toc summary:focus-visible { color: var(--emphasis); }
+:is(.feedback-sheet, .quick-dialog) textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-tint);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.site-nav, .footer-links) a:hover::after { transform: scaleX(1); }
+  .text-link:hover { text-decoration-color: var(--emphasis); }
+  .sheet-control:enabled:hover, .quick-dialog .quick-close:hover { transform: translateY(-1px); }
+  .language-switch a:not([aria-current]):hover { color: var(--accent); }
+  .article-toc summary:hover { color: var(--emphasis); }
+  .button:hover:not(:disabled):not(:active) {
+    transform: translateY(-1px);
+  }
+  .article-grid[data-active] .article-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--rule);
+  }
+  .article-grid[data-active="all"] .article-card--lead:hover { box-shadow: 0 9px 28px var(--shadow); }
+  .article-grid[data-active] .article-card:active { transform: translateY(-1px); }
+  .article-card a:hover .card-image:not(.full) img { transform: scale(1.023); }
+}
+@media (hover: none) {
+  .article-card a:hover img { transform: none; }
+  .article-grid[data-active] .article-card:active { transform: translateY(1px); }
+}
+
+/* Draw the signed comparison from the common center, within the
+   original cells. The amounts themselves are never interpolated. */
+.comparison > div { position: relative; transition: background-color 260ms; }
+.comparison dd::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
+  opacity: .55;
+  transform: scaleX(var(--magnitude, 0));
+  transform-origin: right;
+  transition: opacity var(--ui-time);
+}
+.comparison .loss::after { transform-origin: left; }
+.comparison > div:hover { background-color: var(--raised); }
+.comparison > div:hover dd::after { opacity: 1; }
+
+/* Keep all text, values, and formulas in their original layout throughout. */
+@media screen {
+  .reveal-ready { opacity: 0; }
+  .reveal-ready:focus-within, .reveal-in:focus-within { opacity:1; animation:none }
+  .reveal-in { animation: editorial-rise 820ms var(--ease-out) var(--reveal-delay, 0ms) both; }
+  .comparison.reveal-in dd, .article-equation.reveal-in math {
+    animation: value-in 520ms var(--ease-out) calc(var(--reveal-delay) + 120ms) both;
+  }
+  .comparison.reveal-in .loss { animation-delay: calc(var(--reveal-delay) + 235ms); }
+  .comparison.reveal-in dd::after {
+    animation: draw-amount 520ms var(--ease-out) calc(var(--reveal-delay) + 240ms) both;
+  }
+  .journal-image { overflow: hidden; }
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: 240ms;
+    animation-timing-function: ease-in-out;
+  }
+  @supports not (view-transition-name: none) {
+    main { animation: page-in 220ms ease-out; }
+  }
+}
+@keyframes editorial-rise {
+  from { opacity: 0; translate: 0 28px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes value-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes draw-amount { from { transform: scaleX(0); } }
+@keyframes page-in { from { opacity: 0; } }
+html[data-motion="reduced"] :is(.hero-photo img, .journal-image img, .article-card a:hover img,
+  .article-grid[data-active] .article-card, button, .button, .language-switch a) { transform:none!important }
+html[data-motion="reduced"]::view-transition-group(*),
+html[data-motion="reduced"]::view-transition-old(*),
+html[data-motion="reduced"]::view-transition-new(*) { animation:none!important }
+@media print {
+  .reading-progress { display: none; }
+  .masthead, .sheet-masthead { position: static; box-shadow: none; }
+}
+
+/* The masks only apply during the entrance, so accents remain unclipped. */
+@media screen {
+  .masthead-row { animation: page-in .38s ease-out }
+  .hero .reveal-in, .article-header .reveal-in {
+    animation-duration: 880ms;
+    animation-delay: calc(90ms + var(--reveal-delay, 0ms));
+  }
+  .hero h1 .mask.reveal-in, .article-header h1.reveal-in {
+    animation-name: editorial-rise, line-mask;
+  }
+  .hero-photo.reveal-in, .article-cover.reveal-in {
+    animation-name: editorial-rise, open-photo;
+    animation-delay: calc(265ms + var(--reveal-delay, 0ms));
+    animation-duration: 900ms;
+  }
+  .hero-links:focus-within { animation:none; opacity:1 }
+  .article-grid.refilter .article-card:not([hidden],.reveal-ready,.reveal-in) a { animation:intro-copy .4s var(--ease-out) backwards }
+  .article-grid.refilter .article-card:nth-child(even) a { animation-delay:65ms }
+  .experiment.reveal-in .plot { animation: trace .62s var(--ease-out) calc(var(--reveal-delay) + .14s) backwards }
+}
+@keyframes line-mask {
+  from { clip-path:inset(-20% -5% 94% -5%) }
+  to { clip-path:inset(-20% -5% -20% -5%) }
+}
+@keyframes open-photo {
+  from { clip-path:inset(0 0 78% 0 round 4px) }
+  to { clip-path:inset(0 round 4px) }
+}
+@keyframes intro-copy { from { opacity:0; transform:translateY(14px) } }
+@keyframes trace { from { clip-path:inset(0 100% 0 0) } to { clip-path:inset(0) } }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion]) *, html:not([data-motion]) *::before, html:not([data-motion]) *::after { animation:none!important; transition:none!important }
+}
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after { animation:none!important }
+@media print {
+  *, *::before, *::after { animation:none!important; transition:none!important; transform:none!important }
+}
+
+/* Keep the first paint consistent while deferred scripts arrive. With
+   scripts disabled the brief CSS-only entrance still completes by itself. */
+@media screen {
+  html:not(.entry-managed) :is(.hero-copy, .hero-photo, .article-header, .sheet-heading) {
+    animation:page-in 480ms ease-out 180ms backwards;
+  }
+}
+@media screen {
+  html[data-motion="reduced"].entry-fade :is(.hero-copy, .article-header > div, .sheet-heading) {
+    animation:quiet-entry 300ms ease-out backwards !important;
+  }
+}
+@keyframes quiet-entry { from { opacity:.55 } to { opacity:1 } }

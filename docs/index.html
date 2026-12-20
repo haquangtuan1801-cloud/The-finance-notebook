@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="Nhật ký học tài chính của Hà Tuấn, với ghi chép về quản lý tiền, đầu tư và thói quen tài chính.">
+  <title>Sổ Tay Tài Chính</title>
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/The-finance-notebook/favicon.ico?v=1">
+  <link rel="icon" type="image/png" sizes="16x16" href="/The-finance-notebook/assets/editorial-f/dark-16.png" data-favicon="-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/The-finance-notebook/assets/editorial-f/dark-32.png" data-favicon="-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/The-finance-notebook/assets/editorial-f/dark-48.png" data-favicon="-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/The-finance-notebook/assets/editorial-f/dark-192.png" data-favicon="-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/The-finance-notebook/assets/editorial-f/dark-512.png" data-favicon="-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/The-finance-notebook/assets/editorial-f/dark-180.png" data-favicon="-180.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/The-finance-notebook/assets/editorial-f/auto.svg" data-favicon=".svg">
+  <link rel="alternate" hreflang="vi" href="/The-finance-notebook/">
+  <link rel="alternate" hreflang="en" href="/The-finance-notebook/en/">
+  <script src="/The-finance-notebook/theme.js?v=3"></script>
+  <script src="/The-finance-notebook/motion.js?v=2"></script>
+  <link rel="stylesheet" href="/The-finance-notebook/assets/fonts/fonts.css">
+  <link rel="preload" as="image" href="/The-finance-notebook/assets/lai-kep-newspaper.jpg">
+  <link rel="stylesheet" href="/The-finance-notebook/style.css?v=10">
+  <link rel="stylesheet" href="/The-finance-notebook/motion.css?v=2">
+  <link rel="stylesheet" href="/The-finance-notebook/scroll-reveal.css?v=8">
+  <link rel="preload" href="/The-finance-notebook/assets/so-tay.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="/The-finance-notebook/home.css">
+  <script>
+    // Choose the duration before the first paint, without a loading gate.
+    (() => {
+      const root = document.documentElement;
+      root.classList.add('entry-managed');
+      // Consume the navbar's one-time destination before native fragment scrolling.
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      const url = new URL(location.href);
+      const reload = performance.getEntriesByType?.('navigation')[0]?.type === 'reload';
+      if (!reload && url.searchParams.get('nav') === 'articles') root.dataset.openArticles = 'true';
+      if (!reload && url.searchParams.get('list') === 'articles') root.dataset.openList = 'true';
+      if (reload || url.hash === '#bai-viet' || root.dataset.openArticles) url.hash = '';
+      url.searchParams.delete('nav');
+      url.searchParams.delete('list');
+      if (url.href !== location.href) history.replaceState(history.state,'',url);
+      if (!url.hash) window.scrollTo({top:0,left:0,behavior:'instant'});
+      function enter() {
+        if (document.hidden || window.notebookMotion?.pending || root.dataset.entrance) return;
+        if (root.dataset.motion !== 'full') { root.dataset.entrance = 'quiet'; return; }
+        let first = !location.hash && !root.dataset.openArticles && !root.dataset.openList;
+        try {
+          first = first && !sessionStorage.getItem('notebook-welcomed');
+          if (first) sessionStorage.setItem('notebook-welcomed','1');
+        } catch {}
+        root.dataset.entrance = first ? 'full' : 'brief';
+      }
+      enter();
+      document.addEventListener('notebook-entered', enter);
+      document.addEventListener('visibilitychange', enter);
+    })();
+  </script>
+  <link rel="stylesheet" href="/The-finance-notebook/quick-actions.css?v=6">
+  <script src="/The-finance-notebook/site-config.js" defer></script>
+  <script src="/The-finance-notebook/site.js?v=8" defer></script>
+  <script src="/The-finance-notebook/quick-actions.js?v=6" defer></script>
+  <script src="/The-finance-notebook/home.js?v=2" defer></script>
+</head>
+<body id="trang-chu" class="notebook">
+<div class="reading-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#noi-dung">Đến nội dung</a>
+<header class="masthead">
+  <div class="shell masthead-row">
+    <a class="brand" href="/The-finance-notebook/">Sổ Tay Tài Chính</a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <a class="home-link" href="/The-finance-notebook/">Trang chủ</a>
+      <a href="/The-finance-notebook/?nav=articles#bai-viet">Bài viết</a>
+      <a href="/The-finance-notebook/ve-minh/">Về mình</a>
+      <a class="support-link" href="/The-finance-notebook/#ung-ho">Ủng hộ</a>
+    </nav>
+    <div class="preferences"><div class="language-switch" role="group" aria-label="Ngôn ngữ">
+        <a href="/The-finance-notebook/" lang="vi" hreflang="vi" aria-label="Tiếng Việt" aria-current="page">VI</a>
+        <a href="/The-finance-notebook/en/" lang="en" hreflang="en" aria-label="English" data-language-target>EN</a>
+    </div><button type="button" class="theme-toggle" aria-label="Giao diện" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <g class="sun"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+            <path class="moon" d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9.2 9.2 0 1 0 10.9 10.9Z"/>
+          </svg>
+        </button></div>
+  </div>
+</header>
+<main id="noi-dung">
+  <section class="shell hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Nhật ký học tài chính</p>
+      <h1 id="hero-title"><span class="mask"><span>Hiểu về tiền,</span></span> <em class="mask"><span>từng chút một.</span><svg class="ink-stroke" aria-hidden="true" width="360" height="16" viewBox="0 0 360 16" preserveAspectRatio="none"><path pathLength="1" d="M2 13 Q148 -2 355 6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></em></h1>
+      <p>Những ghi chép về cách quản lý tiền, đầu tư và những quyết định tài chính hằng ngày.</p>
+      <div class="hero-links">
+        <a class="button" href="/The-finance-notebook/?list=articles" data-contents aria-haspopup="dialog">Khám phá bài viết<svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <a class="text-link" href="/The-finance-notebook/ve-minh/">Về mình</a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <a class="book" href="/The-finance-notebook/bai-viet/ly-thuyet-trien-vong/" aria-label="Đọc bài nổi bật về nỗi sợ mất mát">
+        <img src="/The-finance-notebook/assets/so-tay.webp" width="1350" height="1000" alt="Sổ tay mở trên bàn với biểu đồ và máy tính" fetchpriority="high">
+        <span class="book-label">Đọc bài nổi bật<svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span>
+      </a>
+    </figure>
+  </section>
+  <section class="shell spread minute" id="mot-phut" data-lesson="compound" aria-labelledby="minute-title">
+    <div class="lesson-copy">
+      <div data-rise>
+      <h2 class="eyebrow" id="minute-title">Tài chính trong 1 phút</h2>
+      <h3>Thời gian có thể làm gì với tiền của bạn?</h3>
+      <p>Giả sử bạn gửi 1.000.000 ₫ với lãi suất cố định 5% một năm. Cuối mỗi năm, tiền lãi được nhập vào vốn.</p>
+      <div class="horizon">
+        <label for="years">Thời gian<strong id="term">20 năm</strong></label>
+        <input type="range" id="years" min="1" max="40" step="1" value="20" aria-describedby="balance" aria-valuetext="20 năm">
+        <div class="limits" aria-hidden="true"><span>1 năm</span><span>40 năm</span></div>
+      </div>
+      </div>
+      <a class="read-link" data-rise href="/The-finance-notebook/bai-viet/lai-kep/">Khám phá lãi kép<svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+    <figure class="growth" data-rise>
+      <div class="amount-label" id="amount-label">Số dư tích lũy</div>
+      <output id="balance" for="years" aria-labelledby="amount-label">2.653.298 ₫</output>
+      <div class="graph" role="img" aria-label="Số dư sau 20 năm là 2.653.298 ₫">
+        <div class="plot-box">
+          <span class="level" style="top:86.84%">1 tr</span><span class="level" style="top:60.53%">3 tr</span><span class="level" style="top:34.21%">5 tr</span><span class="level" style="top:7.89%">7 tr</span>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" width="100%" height="100%">
+            <defs>
+              <linearGradient id="wash" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".34"/><stop offset="1" stop-color="currentColor" stop-opacity=".025"/></linearGradient>
+              <clipPath id="elapsed"><rect width="50" height="100"/></clipPath>
+            </defs>
+            <polyline class="projection" points="0.0,86.8421 2.5,86.1842 5.0,85.4934 7.5,84.7681 10.0,84.0065 12.5,83.2068 15.0,82.3672 17.5,81.4855 20.0,80.5598 22.5,79.5878 25.0,78.5672 27.5,77.4955 30.0,76.3703 32.5,75.1888 35.0,73.9483 37.5,72.6457 40.0,71.278 42.5,69.8419 45.0,68.334 47.5,66.7507 50.0,65.0882 52.5,63.3426 55.0,61.5097 57.5,59.5852 60.0,57.5645 62.5,55.4427 65.0,53.2148 67.5,50.8756 70.0,48.4194 72.5,45.8403 75.0,43.1323 77.5,40.289 80.0,37.3034 82.5,34.1686 85.0,30.877 87.5,27.4209 90.0,23.7919 92.5,19.9815 95.0,15.9806 97.5,11.7796 100.0,7.3686"/>
+            <g clip-path="url(#elapsed)">
+              <polygon points="0,100 0.0,86.8421 2.5,86.1842 5.0,85.4934 7.5,84.7681 10.0,84.0065 12.5,83.2068 15.0,82.3672 17.5,81.4855 20.0,80.5598 22.5,79.5878 25.0,78.5672 27.5,77.4955 30.0,76.3703 32.5,75.1888 35.0,73.9483 37.5,72.6457 40.0,71.278 42.5,69.8419 45.0,68.334 47.5,66.7507 50.0,65.0882 52.5,63.3426 55.0,61.5097 57.5,59.5852 60.0,57.5645 62.5,55.4427 65.0,53.2148 67.5,50.8756 70.0,48.4194 72.5,45.8403 75.0,43.1323 77.5,40.289 80.0,37.3034 82.5,34.1686 85.0,30.877 87.5,27.4209 90.0,23.7919 92.5,19.9815 95.0,15.9806 97.5,11.7796 100.0,7.3686 100,100" fill="url(#wash)"/>
+              <polyline class="realised" points="0.0,86.8421 2.5,86.1842 5.0,85.4934 7.5,84.7681 10.0,84.0065 12.5,83.2068 15.0,82.3672 17.5,81.4855 20.0,80.5598 22.5,79.5878 25.0,78.5672 27.5,77.4955 30.0,76.3703 32.5,75.1888 35.0,73.9483 37.5,72.6457 40.0,71.278 42.5,69.8419 45.0,68.334 47.5,66.7507 50.0,65.0882 52.5,63.3426 55.0,61.5097 57.5,59.5852 60.0,57.5645 62.5,55.4427 65.0,53.2148 67.5,50.8756 70.0,48.4194 72.5,45.8403 75.0,43.1323 77.5,40.289 80.0,37.3034 82.5,34.1686 85.0,30.877 87.5,27.4209 90.0,23.7919 92.5,19.9815 95.0,15.9806 97.5,11.7796 100.0,7.3686"/>
+            </g>
+          </svg>
+          <span class="year-marker" style="left:50%;top:65.0882%"></span>
+          <span class="ticks"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span></span>
+        </div>
+      </div>
+      <figcaption>Số dư theo năm, đơn vị triệu đồng. Nét đứt là dự phóng sau mốc đã chọn. Ví dụ giả định, chưa tính thuế, phí, lạm phát hay khoản góp thêm.</figcaption>
+    </figure>
+  </section>
+  <section id="bai-viet" class="shell library spread" aria-labelledby="library-title">
+    <div class="section-heading" data-rise>
+      <h2 id="library-title">Bài viết</h2>
+      <div class="filters" role="group" aria-label="Lọc bài viết theo chủ đề" hidden>
+        <button type="button" aria-pressed="true" data-filter="all">Tất cả</button>
+<button type="button" aria-pressed="false" data-filter="quan-ly-tien">Quản lý tiền</button>
+<button type="button" aria-pressed="false" data-filter="dau-tu">Đầu tư</button>
+<button type="button" aria-pressed="false" data-filter="thoi-quen">Thói quen</button>
+      </div>
+    </div>
+    <p id="filter-status" class="sr-only" role="status"></p>
+    <div class="article-grid" data-active="all">
+      <article data-rise class="article-card article-card--lead" data-category="dau-tu">
+  <a href="/The-finance-notebook/bai-viet/ly-thuyet-trien-vong/">
+    <div class="card-image full" style="aspect-ratio:2048/1371"><img src="/The-finance-notebook/assets/loss-aversion.jpg" width="2048" height="1371" alt="" loading="lazy"></div>
+    <div class="card-copy">
+      <div class="story-meta"><span class="featured">Nổi bật</span><p class="category" data-topic="dau-tu">Đầu tư</p><span class="read-time">4 phút đọc</span></div>
+      <h3><span>Lý thuyết triển vọng và nỗi sợ mất mát</span><svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+      <p class="card-summary">Cùng nhìn một mức giá, vì sao hai nhà đầu tư có thể thấy lời và lỗ khác nhau?</p>
+    </div>
+  </a>
+</article>
+<article data-rise class="article-card" data-category="quan-ly-tien">
+  <a href="/The-finance-notebook/bai-viet/ngan-sach/">
+    <div class="card-image"><img src="/The-finance-notebook/assets/ngan-sach.webp" width="660" height="400" alt="" loading="lazy"></div>
+    <div class="card-copy">
+      <div class="story-meta"><p class="category" data-topic="quan-ly-tien">Quản lý tiền</p><span class="read-time">2 phút đọc</span></div>
+      <h3><span>Bắt đầu lập ngân sách từ đâu?</span><svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+      <p class="card-summary">Một cách đơn giản để nhìn lại dòng tiền và lập ngân sách cho tháng tới.</p>
+    </div>
+  </a>
+</article>
+<article data-rise class="article-card" data-category="dau-tu">
+  <a href="/The-finance-notebook/bai-viet/lai-kep/">
+    <div class="card-image compound-thumb"><img src="/The-finance-notebook/assets/lai-kep-hourglass.jpg" width="1770" height="1181" alt="" loading="lazy"></div>
+    <div class="card-copy">
+      <div class="story-meta"><p class="category" data-topic="dau-tu">Tài chính căn bản</p><span class="read-time">18 phút đọc</span></div>
+      <h3><span>Lãi kép: Khi thời gian trở thành một nguồn vốn</span><svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+      <p class="card-summary">Thời gian giúp tiền lãi sinh thêm lãi như thế nào? Từ khoản tiết kiệm mỗi tháng đến quyết định tái đầu tư của doanh nghiệp, cùng tìm hiểu điều gì quyết định giá trị tích lũy sau nhiều năm.</p>
+    </div>
+  </a>
+</article>
+<article data-rise class="article-card" data-category="thoi-quen">
+  <a href="/The-finance-notebook/bai-viet/xem-lai-chi-tieu/">
+    <div class="card-image"><img src="/The-finance-notebook/assets/thoi-quen.webp" width="660" height="400" alt="" loading="lazy"></div>
+    <div class="card-copy">
+      <div class="story-meta"><p class="category" data-topic="thoi-quen">Thói quen</p><span class="read-time">1 phút đọc</span></div>
+      <h3><span>15 phút nhìn lại chi tiêu mỗi tuần</span><svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+      <p class="card-summary">Ba câu hỏi để thấy tiền đã đi đâu và điều gì cần chỉnh cho tuần sau.</p>
+    </div>
+  </a>
+</article>
+    </div>
+  </section>
+  <section class="shell spread paths" id="bat-dau" aria-labelledby="paths-title">
+    <h2 class="section-title" id="paths-title" data-rise>Nên bắt đầu từ đâu?</h2>
+    <div class="path-grid">
+      <a class="path" aria-haspopup="dialog" href="/The-finance-notebook/bai-viet/ngan-sach/" data-path="quan-ly-tien" data-rise>
+        <div class="path-photo"><img src="/The-finance-notebook/assets/ngan-sach.webp" width="660" height="400" alt="" loading="lazy" decoding="async"></div>
+        <h3>Quản lý tài chính cá nhân<svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+        <p>Nhìn lại dòng tiền trong tháng và lập ngân sách cho những điều bạn ưu tiên.</p>
+      </a>
+      <a class="path" aria-haspopup="dialog" href="/The-finance-notebook/bai-viet/lai-kep/" data-path="dau-tu" data-rise>
+        <div class="path-photo"><img src="/The-finance-notebook/assets/market-notes.jpg" width="1024" height="763" alt="" loading="lazy" decoding="async"></div>
+        <h3>Hiểu về đầu tư<svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+        <p>Bắt đầu với lãi kép rồi tìm hiểu vì sao cùng một mức giá có thể dẫn đến hai quyết định khác nhau.</p>
+      </a>
+      <a class="path" aria-haspopup="dialog" href="/The-finance-notebook/bai-viet/xem-lai-chi-tieu/" data-path="thinking" data-rise>
+        <div class="path-photo"><img src="/The-finance-notebook/assets/thoi-quen.webp" width="660" height="400" alt="" loading="lazy" decoding="async"></div>
+        <h3>Tư duy về tiền bạc<svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+        <p>Từ thói quen chi tiêu đến nỗi sợ mất mát, điều gì chi phối lựa chọn của bạn?</p>
+      </a>
+    </div>
+  </section>
+  <section class="shell spread reflection" id="lua-chon" aria-labelledby="reflection-title">
+    <div data-rise>
+      <h2 id="reflection-title" class="section-title">Bạn nghĩ gì về tiền?</h2>
+      <p id="choice-question">Giữa hai phương án sau, bạn sẽ chọn phương án nào?</p>
+    </div>
+    <div data-rise>
+      <div class="choice-group" role="group" aria-labelledby="choice-question">
+        <button type="button" aria-pressed="false" aria-controls="response" data-choice="safe"><span>A</span>Chắc chắn nhận 500.000 ₫.</button>
+        <button type="button" aria-pressed="false" aria-controls="response" data-choice="chance"><span>B</span>Có 50% cơ hội nhận 1.000.000 ₫ và 50% khả năng không nhận được gì.</button>
+      </div>
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <div id="response" hidden>
+          <p data-reply="safe" hidden>Với A, bạn biết chắc mình sẽ nhận được bao nhiêu. Sự chắc chắn ấy có thể rất đáng giá khi bạn cần tiền cho một khoản chi sắp tới.</p>
+          <p data-reply="chance" hidden>Với B, bạn chấp nhận khả năng trắng tay để có cơ hội nhận gấp đôi. Nếu khoản tiền này cần cho một việc gấp, bạn có chọn khác đi không?</p>
+          <p>Cả hai đều có giá trị kỳ vọng là 500.000 ₫. Với B, đó là 50% × 1.000.000 ₫ + 50% × 0 ₫. Mỗi người nhìn nhận rủi ro khác nhau tùy hoàn cảnh. Không có đáp án đúng cho tất cả, và một lựa chọn chưa đủ để xác định mức chịu rủi ro của bạn.</p>
+        </div>
+      </div>
+      <a class="read-link" href="/The-finance-notebook/bai-viet/ly-thuyet-trien-vong/">Tìm hiểu lý thuyết triển vọng và nỗi sợ mất mát<svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </section>
+  <div class="shell closing">
+    <section id="gioi-thieu" class="journal spread" aria-labelledby="journal-title">
+      <figure data-rise><img src="/The-finance-notebook/assets/chan-dung.webp" alt="Chân dung Hà Tuấn" width="1280" height="1920" loading="lazy" decoding="async"></figure>
+      <div class="journal-copy" data-rise>
+        <h2 id="journal-title" class="section-title">Đằng sau cuốn sổ</h2>
+        <p class="intro">Mình là Hà Tuấn, sinh viên ngành Tài chính tại RMIT Việt Nam.</p>
+        <p>Mình lập Sổ Tay Tài Chính để ghi lại và chia sẻ những kiến thức đang tích lũy trên lớp và trong quá trình thực tập. Khi viết, mình thử giải thích các khái niệm bằng những ví dụ quen thuộc để bạn dễ hình dung chúng xuất hiện ở đâu trong đời sống.</p>
+<p>Cuốn sổ dành cho những ai yêu thích tài chính hoặc muốn tìm hiểu thêm, đặc biệt là về tài chính cá nhân. Mình mong các bài viết giúp bạn hiểu rõ hơn về những quyết định tiền bạc hằng ngày, từ sắp xếp chi tiêu đến dành tiền cho một mục tiêu.</p>
+        <a class="read-link" href="/The-finance-notebook/ve-minh/">Về mình<svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <p class="editorial-note">Nội dung dùng để tham khảo và học hỏi. Mỗi người có hoàn cảnh và mục tiêu tài chính riêng.</p>
+      </div>
+    </section>
+    <section id="ung-ho" class="support" data-rise aria-labelledby="support-title">
+      <div class="support-copy">
+        <h2 id="support-title">Ủng hộ Sổ Tay</h2>
+        <p>Mọi bài viết đều đọc miễn phí. Nếu một bài giúp bạn hiểu thêm điều gì đó, sự ủng hộ của bạn sẽ giúp mình có thêm thời gian đọc, viết và chia sẻ.</p>
+      </div>
+      <div class="support-action">
+        <a class="button" id="donation-link" hidden>Gửi ủng hộ</a>
+        <p class="support-note" id="donation-note">Mình sẽ cập nhật đường dẫn ủng hộ tại đây.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-row">
+    <a class="brand" href="/The-finance-notebook/">Sổ Tay Tài Chính</a>
+    <div class="footer-links">
+      <a href="/The-finance-notebook/?list=articles" data-contents aria-haspopup="dialog">Bài viết</a>
+      <a href="/The-finance-notebook/ve-minh/">Về mình</a>
+      <a href="/The-finance-notebook/#gioi-thieu">Về cuốn sổ này</a>
+      <a href="/The-finance-notebook/#ung-ho">Ủng hộ</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
