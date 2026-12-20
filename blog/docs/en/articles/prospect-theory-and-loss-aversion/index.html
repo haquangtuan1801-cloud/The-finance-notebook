@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="Why can two investors looking at the same price see a gain and a loss?">
+  <title>Prospect theory and loss aversion | The Finance Notebook</title>
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/The-finance-notebook/favicon.ico?v=1">
+  <link rel="icon" type="image/png" sizes="16x16" href="/The-finance-notebook/assets/editorial-f/dark-16.png" data-favicon="-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/The-finance-notebook/assets/editorial-f/dark-32.png" data-favicon="-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/The-finance-notebook/assets/editorial-f/dark-48.png" data-favicon="-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/The-finance-notebook/assets/editorial-f/dark-192.png" data-favicon="-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/The-finance-notebook/assets/editorial-f/dark-512.png" data-favicon="-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/The-finance-notebook/assets/editorial-f/dark-180.png" data-favicon="-180.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/The-finance-notebook/assets/editorial-f/auto.svg" data-favicon=".svg">
+  <link rel="alternate" hreflang="vi" href="/The-finance-notebook/bai-viet/ly-thuyet-trien-vong/">
+  <link rel="alternate" hreflang="en" href="/The-finance-notebook/en/articles/prospect-theory-and-loss-aversion/">
+  <script src="/The-finance-notebook/theme.js?v=3"></script>
+  <script src="/The-finance-notebook/motion.js?v=2"></script>
+  <link rel="stylesheet" href="/The-finance-notebook/assets/fonts/fonts.css">
+  <link rel="preload" as="image" href="/The-finance-notebook/assets/lai-kep-newspaper.jpg">
+  <link rel="stylesheet" href="/The-finance-notebook/style.css?v=10">
+  <link rel="stylesheet" href="/The-finance-notebook/motion.css?v=2">
+  <link rel="stylesheet" href="/The-finance-notebook/scroll-reveal.css?v=8">
+  <script src="/The-finance-notebook/scroll-reveal.js?v=9" defer></script>
+  <link rel="stylesheet" href="/The-finance-notebook/quick-actions.css?v=6">
+  <script src="/The-finance-notebook/site-config.js" defer></script>
+  <script src="/The-finance-notebook/illustrations.js" defer></script>
+  <script src="/The-finance-notebook/site.js?v=8" defer></script>
+  <script src="/The-finance-notebook/quick-actions.js?v=6" defer></script>
+  <link rel="stylesheet" href="/The-finance-notebook/article-hero.css?v=1">
+</head>
+<body id="trang-chu">
+<a class="skip-link" href="#noi-dung">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead-row">
+    <a class="brand" href="/The-finance-notebook/en/">The Finance Notebook</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="home-link" href="/The-finance-notebook/en/">Home</a>
+      <a href="/The-finance-notebook/en/?nav=articles#bai-viet">Articles</a>
+      <a href="/The-finance-notebook/en/about/">About Me</a>
+      <a class="support-link" href="/The-finance-notebook/en/#ung-ho">Support</a>
+    </nav>
+    <div class="preferences"><div class="language-switch" role="group" aria-label="Language">
+        <a href="/The-finance-notebook/bai-viet/ly-thuyet-trien-vong/" lang="vi" hreflang="vi" aria-label="Vietnamese" data-language-target>VI</a>
+        <a href="/The-finance-notebook/en/articles/prospect-theory-and-loss-aversion/" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a>
+    </div><button type="button" class="theme-toggle" aria-label="Theme" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <g class="sun"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+            <path class="moon" d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9.2 9.2 0 1 0 10.9 10.9Z"/>
+          </svg>
+        </button></div>
+  </div>
+</header>
+<main id="noi-dung" class="shell article-page">
+  <article aria-labelledby="article-title">
+    <header class="article-header" data-scene="lens">
+      <div class="headline">
+        <p class="category" data-topic="dau-tu">Investing</p>
+        <h1 id="article-title"><span>Prospect theory</span> <span>and loss aversion</span></h1>
+        <p class="article-description">Why can two investors looking at the same price see a gain and a loss?</p>
+        <p class="byline">Ha Tuan · Weekly report · 4 min read</p>
+      </div>
+      <div class="cover-art">
+        <div class="cover-fade"><img class="article-cover" fetchpriority="high" src="/The-finance-notebook/assets/loss-aversion.jpg" width="2048" height="1371" alt="A magnifying glass over a market chart in a financial newspaper."></div>
+      </div>
+    </header>
+    <div class="article-layout">
+      <details class="article-toc" open>
+        <summary>In this article</summary>
+        <nav aria-label="In this article"><ul>
+          <li><a href="#mo-dau">One stock, two purchase prices</a></li>
+<li><a href="#diem-tham-chieu">Reference points and prospect theory</a></li>
+<li><a href="#noi-so-mat-mat">Loss aversion</a></li>
+<li><a href="#hieu-ung-khung">Framing and mental accounting</a></li>
+<li><a href="#hoa-von">How much does it take to break even?</a></li>
+<li><a href="#ung-dung">What this looks like in investing</a></li>
+<li><a href="#ket-luan">What I took away</a></li>
+<li><a href="#tai-lieu-tham-khao">References</a></li>
+        </ul></nav>
+      </details>
+      <div class="article-body">
+        <h2 id="mo-dau">One stock, two purchase prices</h2>
+<p>Imagine two people own the same stock, now trading at <strong>VND 100,000 per share</strong>. A bought at VND 80,000 and is up VND 20,000 per share. B bought at VND 120,000 and is down VND 20,000 per share, before trading costs.</p>
+<dl class="comparison"><div><dt>A paid VND 80,000</dt><dd class="gain">+VND 20,000</dd></div><div><dt>B paid VND 120,000</dt><dd class="loss">−VND 20,000</dd></div></dl>
+<h2 id="diem-tham-chieu">Reference points and prospect theory</h2>
+<p>Here, each purchase price acts as a <strong>reference point</strong>, a benchmark for judging a result as a gain or loss. That explains why A and B see the same market price differently. Loss aversion raises a further question. Why might B’s loss feel more painful than A’s equally sized gain feels good?</p>
+        <div class="experiment" data-model="reference" hidden></div>
+<p>Kahneman and Tversky (1979) developed prospect theory to explain decisions under risk. The theory describes how people evaluate outcomes as gains or losses relative to a reference point.</p>
+<p>The value function has an asymmetric S shape.</p>
+<ul>
+  <li><strong>Concave for gains.</strong> This reflects a tendency to avoid risk in the domain of gains.</li>
+  <li><strong>Convex for losses.</strong> This reflects a tendency to take risks in the domain of losses.</li>
+  <li><strong>Steeper for losses.</strong> This reflects loss aversion.</li>
+</ul>
+<p>The curve also shows diminishing sensitivity as outcomes move farther from the reference point. For example, the increase in satisfaction from going from VND 0 to VND 1 million in gains is often larger than the increase from VND 10 million to VND 11 million, even though the monetary change is the same.</p>
+<h2 id="noi-so-mat-mat">Loss aversion</h2>
+<p>Loss aversion describes the tendency to feel a loss more strongly than a gain of equal size. In Tversky and Kahneman’s (1992) model, α = β = 0.88 and λ = 2.25.</p>
+<div class="article-equation">
+          <math display="block" aria-label="Value function. x to the power of alpha for nonnegative x, and negative lambda times negative x raised to beta for negative x.">
+            <mi>v</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo>
+            <mrow>
+              <mo stretchy="true">{</mo>
+              <mtable columnalign="left">
+                <mtr>
+                  <mtd><msup><mi>x</mi><mi>α</mi></msup></mtd>
+                  <mtd><mi>x</mi><mo>≥</mo><mn>0</mn></mtd>
+                </mtr>
+                <mtr>
+                  <mtd><mo>−</mo><mi>λ</mi><msup><mrow><mo>(</mo><mo>−</mo><mi>x</mi><mo>)</mo></mrow><mi>β</mi></msup></mtd>
+                  <mtd><mi>x</mi><mo>&lt;</mo><mn>0</mn></mtd>
+                </mtr>
+              </mtable>
+            </mrow>
+          </math>
+        </div>
+<p>Measured in millions of Vietnamese dong, a gain of VND 10 million has a perceived value of 7.59 units, while a loss of VND 10 million has a perceived value of −17.07 units.</p>
+<p>In this model, the loss feels 2.25 times as strong as an equivalent gain.</p>
+<h2 id="hieu-ung-khung">Framing and mental accounting</h2>
+<ul>
+  <li><strong>Framing.</strong> People may make different choices when the same information is described as a 70% chance of a gain or a 30% chance of a loss.</li>
+  <li><strong>Mental accounting.</strong> As Richard Thaler describes, we assign money to separate mental accounts. We may take more risks with gains because they feel like “house money,” or hesitate to close a losing position even when the overall portfolio is up.</li>
+</ul>
+<h2 id="hoa-von">How much does it take to break even?</h2>
+<p>After a loss of <em>d</em>, the gain needed to break even is <math aria-label="One divided by one minus d, minus one"><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>d</mi></mrow></mfrac><mo>−</mo><mn>1</mn></math>. A 10% loss requires an 11.1% gain, a 20% loss requires 25%, and a 50% loss requires 100%.</p>
+<p>The recovery gain is calculated on a smaller base. The behavioral question arises when the desire to break even influences whether we keep holding the investment.</p>
+<h2 id="ung-dung">What this looks like in investing</h2>
+<p>Prospect theory helps explain the disposition effect, the tendency to sell winning investments too soon and hold losing ones too long.</p>
+<p>Imagine buying a stock at VND 100,000. At VND 120,000, you might sell to lock in a profit. At VND 80,000, you might hold on in the hope of breaking even, even if the company’s prospects have changed.</p>
+<p>Clear investing rules can help. Revisit the company’s prospects when deciding what to do with a position, even if the purchase price still feels salient.</p>
+<h2 id="ket-luan">What I took away</h2>
+<p>This week’s reading helped me see how much psychology can shape our decisions about money. Recognizing these biases gives me a way to examine my own decisions and make them more consistently.</p>
+<h2 id="tai-lieu-tham-khao">References</h2>
+<ul class="article-references">
+  <li>Kahneman, D., &amp; Tversky, A. (1979). Prospect theory: An analysis of decision under risk. <em>Econometrica, 47</em>(2), 263–291.</li>
+  <li>Tversky, A., &amp; Kahneman, D. (1992). Advances in prospect theory: Cumulative representation of uncertainty. <em>Journal of Risk and Uncertainty, 5</em>, 297–323.</li>
+  <li>Chen, J. (2026, April 16). <em>Prospect theory explained: How it influences investment decisions</em>. <a class="text-link" href="https://www.investopedia.com/terms/p/prospecttheory.asp">Investopedia</a>.</li>
+</ul>
+
+        <div class="article-actions"><a class="text-link" href="/The-finance-notebook/en/#ung-ho">Support the notebook</a></div>
+      </div>
+    </div>
+  </article>
+  <section class="related" aria-labelledby="read-more">
+    <div class="related-heading"><h2 id="read-more">Read next</h2><a class="text-link" href="/The-finance-notebook/en/?list=articles" data-contents aria-haspopup="dialog">All articles</a></div>
+    <div class="related-grid"><article class="article-card" data-category="dau-tu">
+  <a href="/The-finance-notebook/en/articles/how-compound-interest-works/">
+    <div class="card-image compound-thumb"><img src="/The-finance-notebook/assets/lai-kep-hourglass.jpg" width="1770" height="1181" alt="" loading="lazy"></div>
+    <div class="card-copy">
+      <div class="story-meta"><p class="category" data-topic="dau-tu">Finance Fundamentals</p><span class="read-time">16 min read</span></div>
+      <h3><span>Compound Interest: The Power of Compounding</span></h3>
+    </div>
+  </a>
+</article>
+<article class="article-card" data-category="quan-ly-tien">
+  <a href="/The-finance-notebook/en/articles/getting-started-with-a-budget/">
+    <div class="card-image"><img src="/The-finance-notebook/assets/ngan-sach.webp" width="660" height="400" alt="" loading="lazy"></div>
+    <div class="card-copy">
+      <div class="story-meta"><p class="category" data-topic="quan-ly-tien">Managing money</p><span class="read-time">2 min read</span></div>
+      <h3><span>How do you start a budget?</span></h3>
+    </div>
+  </a>
+</article></div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-row">
+    <a class="brand" href="/The-finance-notebook/en/">The Finance Notebook</a>
+    <div class="footer-links">
+      <a href="/The-finance-notebook/en/?list=articles" data-contents aria-haspopup="dialog">Articles</a>
+      <a href="/The-finance-notebook/en/about/">About Me</a>
+      <a href="/The-finance-notebook/en/#gioi-thieu">About the notebook</a>
+      <a href="/The-finance-notebook/en/#ung-ho">Support</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

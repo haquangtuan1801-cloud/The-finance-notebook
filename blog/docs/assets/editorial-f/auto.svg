@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Editorial F">
+  <style>@media (prefers-color-scheme:light){rect{fill:#F5EFE3}g{fill:#8C6C35}}@media (max-width:48px){#display{display:none}#tab{display:inline}}@media (max-width:22px){#tab{display:none}#micro{display:inline}}</style>
+  <rect width="64" height="64" fill="#10100F"/>
+  <g fill="#D4B477">
+    <path id="display" d="M19.1 10H55L52.9 22.8H51.1C50.6 14.7 48.5 12.2 40.8 12.2H35.5L31.4 30.3H35.8C41.1 30.3 43.1 28.3 45.1 23.6H47L43.2 40H41.4C41.4 33.9 39.6 32.6 35 32.6H30.9L27.5 47.6C26.8 50.8 27.8 51.8 31.1 52.3L30.7 54H9L9.4 52.1C15 51.9 16.8 50.8 17.7 46.6L24.2 17.8C25.2 13.1 24.1 12.4 18.7 11.8Z
+M34.6 54.7C44.7 51.4 52.4 43.4 56.6 32.5L57.8 32.9C55.5 44.7 45.2 54.2 34.5 55.8Z"/>
+    <path id="tab" display="none" d="M18 10H56L53.6 23H50.7Q50.7 13 41 13H36L32 30H36C41 30 43 28 45 24H47.6L43.6 40H41C41 34 39 33 35 33H31L28 47Q26.9 50.7 30.5 51.2L30 54H8L8.7 51.3Q16 51.2 17 46L23.5 18Q24.7 13 17.4 12.7Z
+M35 54C45 50 52 43 56 32L58.3 32.7Q53 51.7 34.7 56Z"/>
+    <path id="micro" display="none" d="M18 8H56L54 22H50Q50 12 41 12H36L32 28H36Q42 28 44 23H48L44 40H40Q41 32 35 32H31L27 48Q26 51 29 52L28 56H8L9 52Q15 52 16 47L23 17Q24 12 17 12Z
+M35 53Q48 48 55 32L59 33Q52 52 35 57Z"/>
+  </g>
+</svg>

@@ -1,0 +1,185 @@
+/* The page stays in place. The native dialog makes it inert only while open. */
+html[data-welcome-pending] body > :not(.motion-welcome) { visibility:hidden }
+html[data-motion-dialog] { overflow:hidden; scroll-behavior:auto }
+.motion-welcome, .motion-settings {
+  color:var(--ink);
+  font-family:var(--ui);
+  overscroll-behavior:contain;
+}
+.motion-welcome {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  padding:0;
+  border:0;
+  overflow-y:auto;
+  background:var(--paper-tint);
+  scrollbar-gutter:stable both-edges;
+  --veil:rgb(18 18 16 / .955);
+  --gutter:rgb(18 18 16 / .68);
+}
+[data-theme="light"] .motion-welcome {
+  --veil:rgb(252 247 235 / .97);
+  --gutter:rgb(252 247 235 / .74);
+}
+.motion-welcome::backdrop { background:transparent }
+.motion-welcome::before {
+  content:"";
+  position:fixed;
+  pointer-events:none;
+  inset:0;
+  background:linear-gradient(to right,var(--gutter),var(--veil) 20% 80%,var(--gutter)),
+             var(--paper-photo) center / cover no-repeat;
+}
+html[data-motion="full"] .motion-welcome[data-leaving] {
+  opacity:0;
+  transition:opacity 280ms ease-out;
+}
+.welcome-page {
+  position:relative;
+  min-height:100%;
+  display:flex;
+  flex-direction:column;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.welcome-bar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.75rem;
+  padding-block:1.15rem;
+  border-bottom:1px solid var(--rule);
+}
+.welcome-copy {
+  width:min(calc(100% - 2.5rem),53rem);
+  margin:auto;
+  text-align:center;
+  padding-block:clamp(2.25rem,7vh,6rem) clamp(2.75rem,10vh,8rem);
+  overflow-wrap:anywhere;
+}
+.welcome-ornament { display:flex;align-items:center;justify-content:center;gap:1rem;color:var(--accent);margin-bottom:1.65rem }
+.welcome-ornament::before, .welcome-ornament::after { content:"";width:3.2rem;height:1px;background:var(--rule) }
+.welcome-ornament svg { width:1.8rem;height:1.8rem }
+.welcome-copy h2 {
+  font:500 clamp(2.75rem,6.6vw,5.3rem)/1.08 var(--display);
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.welcome-copy h2 span { color:var(--accent) }
+.motion-welcome h2:focus, .motion-settings h2:focus { outline:none }
+#welcome-intro {
+  max-width:54ch;
+  color:var(--reading-ink);
+  font:400 clamp(1.08rem,1.8vw,1.28rem)/1.65 var(--reading);
+  margin:1rem auto 0;
+  text-wrap:pretty;
+}
+.welcome-guide {
+  max-width:46rem;
+  margin:clamp(1.5rem,4vh,2.6rem) auto 0;
+  padding:.95rem 0 1.35rem;
+  border-block:1px solid var(--line);
+  font:450 .94rem/1.55 var(--ui);
+}
+.device-row,.device-picker,.device-path,.device-path span,.welcome-actions,.motion-welcome .button,.motion-option,.motion-settings-head {
+  display:flex; align-items:center; justify-content:center; gap:.7rem;
+}
+.device-row,.device-path,.welcome-actions { flex-wrap:wrap }
+.device-row { gap:.25rem .75rem; color:var(--muted) }
+.device-picker {
+  position:relative;
+  gap:.38rem;
+  max-width:100%;
+  color:var(--accent);
+}
+.device-icon,.device-picker > svg { pointer-events:none;position:absolute;display:flex }
+.device-icon { left:0 }
+.device-picker > svg { right:0;width:1rem }
+.device-picker select {
+  position:relative;
+  max-width:100%;
+  appearance:none;
+  background:transparent;
+  border:none;
+  border-bottom:1px solid var(--rule);
+  color:inherit;
+  font:600 1rem var(--ui);
+  cursor:pointer;
+  min-height:2.75rem;
+  padding:.5rem 1.35rem .5rem 1.7rem;
+}
+.device-picker option { color:var(--ink);background:var(--surface) }
+#device-steps { margin-top:1.05rem; color:var(--reading-ink) }
+.device-path { row-gap:.45rem; text-wrap:pretty }
+.device-path + .device-path { margin-top:.75rem }
+.device-path strong {color:var(--accent);font-size:.85rem}
+.device-path svg { flex:none; color:var(--accent); width:1.05rem }
+.motion-answer:not(:empty) { max-width:56ch; margin:1.4rem auto 0; color:var(--reading-ink);font:.97rem/1.6 var(--ui) }
+.welcome-actions { margin-top:clamp(1.6rem,4vh,2.55rem); gap:.75rem 2rem }
+.motion-welcome .button,.motion-welcome .text-link { border:0; cursor:pointer; min-height:3.1rem;font-size:.95rem }
+.motion-welcome .button {padding:.8rem 1.45rem;min-width:10rem}
+.motion-welcome .button svg {flex:none}
+.motion-welcome .text-link { background:none; padding:.65rem .1rem }
+.motion-launcher {
+  font:inherit;
+  font-size:.91rem;
+  color:var(--muted);
+  cursor:pointer;
+  background:none;
+  padding:.4rem 0;
+  border:none;
+  text-underline-offset:.24em;
+}
+.motion-launcher:is(:focus-visible,:hover) {color:var(--accent);text-decoration:underline}
+.feedback-sheet .motion-launcher {margin-top:1.5rem}
+.motion-settings {
+  width:min(29rem, calc(100vw - 2rem));
+  padding:clamp(1.2rem,4vw,1.85rem);
+  max-height:calc(100dvh - 2rem);
+  background:var(--modal);
+  border:1px solid var(--rule);
+  border-radius:.65rem;
+}
+.motion-settings::backdrop { background:var(--scrim) }
+.motion-settings-head,.motion-option {justify-content:space-between}
+.motion-settings-head h2 {font:500 1.85rem/1.12 var(--display);letter-spacing:-.025em}
+.motion-close,.motion-option {background:none;border:0;cursor:pointer}
+.motion-close {display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;border-radius:50%}
+.motion-settings p {margin:.65rem 0 1.25rem;color:var(--muted);font-size:.95rem}
+.motion-option {border-top:1px solid var(--line);padding:.9rem .25rem;width:100%;font-weight:500;text-align:left}
+.motion-option[aria-pressed="false"] svg {visibility:hidden}
+.motion-option[aria-pressed="true"],.motion-option:hover,.motion-close:hover {color:var(--accent)}
+@media(max-width:44rem) {
+  .motion-welcome::before {background-image:linear-gradient(to right,var(--gutter),var(--veil) 6% 94%,var(--gutter)),var(--paper-photo)}
+  .welcome-bar {padding-block:.9rem;gap:.55rem}
+  .welcome-bar .brand {font-size:clamp(1.18rem,5.85vw,1.75rem);white-space:normal;flex:1;min-width:7.5rem}
+  .welcome-copy {padding-block:2rem}
+  .welcome-copy h2 {font-size:clamp(2.45rem,10vw,3.8rem)}
+  .welcome-ornament {margin-bottom:1rem}
+  .welcome-actions {flex-direction:column;gap:.4rem;margin-top:1.4rem}
+  .device-path {gap:.3rem .5rem;font-size:.9rem}
+  .device-path span {gap:.5rem}
+  .device-path strong {width:100%}
+  .device-row {row-gap:0}
+  .welcome-guide {margin-top:1.35rem}
+}
+@media(max-height:34rem){
+  .welcome-ornament {display:none}
+  .welcome-copy {padding-block:1.3rem}
+  .welcome-copy h2 {font-size:2.45rem}
+  .welcome-guide,.welcome-actions {margin-top:1.1rem}
+}
+@media (forced-colors:active) {
+  .motion-welcome::before {background:Canvas}
+  .device-picker select,.motion-welcome button,.motion-option {border:1px solid ButtonText}
+}
+@media print {
+  .motion-welcome,.motion-settings,.motion-launcher {display:none!important}
+  html[data-motion-dialog] {overflow:visible}
+}

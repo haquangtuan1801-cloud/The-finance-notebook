@@ -1,0 +1,253 @@
+/* A full-bleed opening, followed by the site's usual reading grid. */
+.article-page.shell { width:100%; padding-top:0 }
+.article-page :is(.article-layout,.related) {
+  width:min(75rem,calc(100% - 2 * clamp(1.125rem,4vw,4.5rem)));
+  margin-inline:auto
+}
+.related-heading {display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.4rem 1rem}
+.related-heading .text-link {margin-bottom:1rem}
+.masthead {border-bottom-color:var(--rule)}
+/* Illuminate the shared, fixed newspaper behind the opening only. */
+body:not(.reading-copy)::after {opacity:.82}
+:root[data-theme="light"] body:not(.reading-copy)::after {opacity:.84}
+.article-header {
+  --shade:26 20 15;
+  --paper:19 17 15;
+  --falloff:46%;
+  --photo-light:.97;
+  --photo-contrast:1.045;
+  --copy:42%;
+  --inset:clamp(5%,calc(50% - 42rem),14%);
+  --title:clamp(2.6rem,6.1vw,6.6rem);
+  --subject:50% 50%;
+  --left:38%;
+  --width:68%;
+  --side:linear-gradient(90deg,transparent,#0001 9%,#0007 20%,#000 39%);
+  --vertical:linear-gradient(transparent,#000a 6%,black 19%,black 72%,#000b 85%,#0003 95%,transparent);
+  --ease:cubic-bezier(.2,.7,.23,1);
+  position:relative; isolation:isolate; display:flex; align-items:center;
+  overflow:hidden; min-height:clamp(25rem,40vw,48rem);
+  padding:clamp(3rem,5.6vw,6rem) 0 clamp(4rem,7vw,8rem); border:0;
+}
+[data-theme="light"] .article-header {
+  --shade:247 237 213;
+  --paper:252 247 235;
+  --falloff:32%;
+  --photo-light:1.065;
+  --photo-contrast:1.025
+}
+.article-header::before, .article-header::after, .cover-fade::after {
+  content:""; position:absolute; pointer-events:none; inset:0;
+}
+/* Fading the tint via a mask lets background-color transition with the theme. */
+.article-header::before {
+  --shade-mask:radial-gradient(ellipse 47% 64% at 29% 42%,black,#000b 48%,transparent);
+  -webkit-mask-image:var(--shade-mask);
+  mask-image:var(--shade-mask);
+  background-color:rgb(var(--paper)); transition:background-color .35s ease
+}
+.article-header::after {
+  inset:auto 2% 0; height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent) 27% 73%,transparent);
+  opacity:.78
+}
+.article-header .headline {
+  z-index:1; position:relative; flex:none; width:var(--copy);
+  margin-inline-start:var(--inset); overflow-wrap:break-word
+}
+.article-header .category { font-size:clamp(.85rem,1vw,1.05rem); letter-spacing:.06em; margin:0 }
+.article-page .article-header h1 {
+  font:550 var(--title)/.98 var(--display); letter-spacing:-.041em;
+  margin:clamp(.8rem,1.15vw,1.25rem) 0 clamp(1rem,1.55vw,1.7rem);
+  font-variation-settings:"opsz" 36; text-wrap:balance
+}
+.article-header h1 span {display:block}
+:lang(vi) .article-header h1 {line-height:1.06;letter-spacing:-.036em}
+.article-header .article-description {
+  color:var(--reading-ink); max-width:55ch;
+  font:400 clamp(1.125rem,1.29vw,1.5rem)/1.43 var(--reading);
+  text-wrap:pretty
+}
+.article-header .byline {
+  margin-top:clamp(1rem,1.35vw,1.6rem); letter-spacing:.075em;
+  color:var(--reading-ink); font-size:clamp(.78rem,.93vw,.95rem)
+}
+.article-header .sub { font-size:clamp(1.03rem,1.34vw,1.36rem); margin:-.25rem 0 .9rem }
+
+/* Orthogonal masks on stationary layers also work on WebKit versions without
+   mask-composite. The photograph moves behind the masks, never the type. */
+.cover-art {
+  position:absolute; left:var(--left); top:0; width:var(--width); height:100%;
+  pointer-events:none; -webkit-mask-image:var(--side); mask-image:var(--side)
+}
+.cover-fade {
+  position:absolute; inset:0; overflow:hidden;
+  -webkit-mask-image:var(--vertical); mask-image:var(--vertical)
+}
+.article-header .cover-art .article-cover {
+  width:100%; max-width:none; height:100%; aspect-ratio:auto; object-fit:cover;
+  object-position:var(--subject); background:none; border:none; border-radius:0;
+  transform:translate3d(0,var(--drift,0px),0);
+  filter:sepia(var(--sepia,.09)) brightness(var(--photo-light)) contrast(var(--photo-contrast));
+  transition:filter .35s ease
+}
+.cover-fade::after {
+  --vignette:radial-gradient(ellipse var(--pool,52% 64% at 52% 50%),transparent 38%,black);
+  -webkit-mask-image:var(--vignette);
+  mask-image:var(--vignette);
+  background-color:rgb(var(--shade) / var(--falloff));
+  transition:background-color .35s ease
+}
+@supports not ((mask-image:linear-gradient(black,transparent)) or (-webkit-mask-image:linear-gradient(black,transparent))) {
+  .article-header::before {background:radial-gradient(ellipse at 28% 42%,rgb(var(--paper) / .9),transparent 70%)}
+  .cover-fade::after {
+    background:linear-gradient(90deg,rgb(var(--paper)),transparent 35%),
+      linear-gradient(rgb(var(--paper)),transparent 22% 68%,rgb(var(--paper)))
+  }
+}
+
+/* Focal points are measured against the original, unflipped photographs.
+   Add a data-scene override only if the default centred subject needs it. */
+[data-scene="lens"] {
+  --left:48%; --width:64%; --subject:14% 50%; --sepia:.035;
+  --pool:45% 66% at 34% 50%;
+  --side:linear-gradient(90deg,transparent,#0001 3%,#0005 8%,#000e 17%,black 24%);
+  --vertical:linear-gradient(#0004,#000d 10%,black 20% 73%,#000e 81%,#0006 92%,transparent);
+}
+:lang(vi) [data-scene="lens"], :lang(en) [data-scene="coffee"] {
+  --title:clamp(2.35rem,5.05vw,5.45rem)
+}
+:lang(vi) [data-scene="ledger"] {--title:clamp(2.45rem,5.75vw,6.2rem)}
+[data-scene="ledger"] {
+  --left:35%; --width:68%; --subject:67% 65%; --pool:56% 70% at 61% 56%;
+  --side:linear-gradient(95deg,transparent 5%,#0002 19%,#0009 31%,black 46%);
+  --vertical:linear-gradient(#0004,black 18% 78%,#000c 88%,transparent)
+}
+[data-scene="coffee"] {
+  --left:44%; --width:64%; --subject:43% 15%; --pool:50% 70% at 46% 36%;
+  --side:linear-gradient(90deg,transparent,#0001 8%,#0009 21%,black 34%);
+  --vertical:linear-gradient(#0009,black 16% 60%,#0009 83%,transparent)
+}
+/* Fit the whole coin staircase. The diagonal edge follows its low left step. */
+[data-scene="time"] {
+  --left:46%; --width:54%; --copy:40%; --title:clamp(2.25rem,4.65vw,5rem);
+  --sepia:.24; --pool:59% 54% at 64% 64%;
+  --side:linear-gradient(104deg,transparent 12.7%,#0005 14.5%,#000f 17%,black 21% 94%,transparent 100%);
+  --vertical:linear-gradient(transparent 1%,#0002 8%,#000c 19%,black 29% 84%,#0004 93%,transparent);
+  padding-block:clamp(2.5rem,4.9vw,5.5rem)
+}
+:lang(vi) [data-scene="time"] {--title:clamp(1.96rem,3.95vw,4.5rem)}
+[data-scene="time"] .cover-art {height:auto; aspect-ratio:1770/1181; top:50%; transform:translateY(-50%)}
+[data-scene="time"] .cover-fade::after {
+  --vignette:linear-gradient(157deg,black 8%,#0007 35%,transparent 56%),
+    radial-gradient(ellipse var(--pool),transparent 51%,#0008 89%);
+  --falloff:90%
+}
+[data-theme="light"] [data-scene="time"] .cover-fade::after {--falloff:74%}
+[data-scene="time"] .article-description {font-size:clamp(1.05rem,1.28vw,1.4rem);line-height:1.5}
+.article-body > p:first-of-type::first-letter {
+  float:left; color:var(--accent); font:500 6.1em/.8 var(--display);
+  padding:.12em .125em 0 0
+}
+@supports (initial-letter:3) or (-webkit-initial-letter:3) {
+  .article-body > p:first-of-type::first-letter {
+    float:none; font-size:inherit; line-height:inherit; padding:0; margin-right:.12em;
+    -webkit-initial-letter:3; initial-letter:3
+  }
+}
+
+/* The paler edition lets the natural edges of the paper show through. */
+[data-theme="light"] .cover-art {
+  --daylight:linear-gradient(90deg,#000a,black 17% 88%,#000e);
+}
+@supports (mask-composite:intersect) {
+  [data-theme="light"] .cover-art {
+    mask-image:var(--side),var(--daylight);
+    mask-composite:intersect
+  }
+}
+@media (min-width:110rem) {
+  .article-header { --inset:calc(50% - 44rem); --copy:46rem }
+  .article-header[data-scene="time"] { --copy:43rem; --title:5rem }
+  :lang(vi) .article-header[data-scene="time"] {--title:4.1rem}
+  .article-header .cover-art {width:min(var(--width),84rem)}
+  @supports (mask-composite:intersect) {
+    .article-header:not([data-scene="time"]) .cover-fade {mask-image:var(--vertical),linear-gradient(90deg,black 78%,transparent);mask-composite:intersect}
+  }
+}
+@media (min-width:43.01rem) and (max-width:65rem) {
+  .article-header {--copy:44%; --inset:4%; min-height:clamp(22rem,44vw,27rem)}
+  .article-header[data-scene="time"] {--copy:42%; --title:4.8vw}
+  :lang(vi) [data-scene="lens"], :lang(en) [data-scene="coffee"] {--title:5.1vw}
+  :lang(vi) .article-header[data-scene="time"] {--title:4.05vw}
+  .article-header .byline {font-size:.75rem}
+}
+/* Stack the photograph under the title on small screens. Let the upper
+   edge disappear under the byline, with the subject below the text. */
+@media (max-width:43rem) {
+  .article-page .article-header {
+    --side:linear-gradient(90deg,#000b,black 15% 86%,#000b);
+    --vertical:linear-gradient(transparent,#0004 12%,black 34% 72%,#0008 89%,transparent);
+    --title:clamp(2rem,12.35vw,4.6rem);
+    --inset:max(1.125rem,5vw);
+    display:block; min-height:0; padding:clamp(2rem,8vw,3.5rem) 0 0
+  }
+  .article-header::before {--shade-mask:linear-gradient(#000d 0%,#000b 43%,transparent 78%)}
+  .article-page .headline {width:calc(100% - 2 * var(--inset))}
+  .article-page .article-header h1 {line-height:1.02; margin-block:.78rem 1rem}
+  :lang(vi) .article-page .article-header h1 {line-height:1.09}
+  :lang(vi) .article-page [data-scene="lens"], :lang(en) .article-page [data-scene="coffee"] { --title:10.55vw }
+  :lang(vi) .article-page [data-scene="ledger"] {--title:12vw}
+  .article-page [data-scene="time"] {--title:10.7vw}
+  :lang(vi) .article-page [data-scene="time"] {--title:8.6vw}
+  .article-header .article-description {font-size:clamp(1.025rem,3.55vw,1.23rem)}
+  .article-header .byline {margin-top:.85rem;letter-spacing:.055em;font-size:.76rem}
+  .article-page .cover-art {
+    position:relative; left:auto; top:auto; width:100%; height:auto; aspect-ratio:1.58;
+    transform:none; margin-top:-3vw
+  }
+  [data-scene="lens"] .cover-art {
+    --subject:0% 42%; --pool:66% 60% at 43% 50%;
+    --vertical:linear-gradient(transparent,#000a 12%,black 24% 77%,#000a 89%,transparent);
+    aspect-ratio:1.32
+  }
+  [data-scene="coffee"] .cover-art {--vertical:linear-gradient(transparent,black 21% 66%,transparent)}
+  [data-scene="time"] .cover-art {
+    --side:linear-gradient(90deg,transparent,black 6% 93%,transparent);
+    --vertical:linear-gradient(transparent,#000b 15%,black 26% 84%,transparent);
+    aspect-ratio:1770/1181
+  }
+  .article-layout .article-toc {border-top:0;padding-top:0}
+  .article-body > p:first-of-type::first-letter {padding-right:.09em}
+}
+@media screen {
+  html:not(.entry-managed) .article-page .article-header,
+  html[data-motion="reduced"].entry-fade .article-page .article-header > div { animation:none!important }
+  html[data-motion="full"] .article-header::before {animation:cover-dissolve .85s ease-out both}
+  html[data-motion="full"] .cover-art {animation:cover-dissolve .92s ease-out both}
+  html[data-motion="full"] .cover-art img {animation:cover-focus 1.15s var(--ease) backwards}
+  html[data-motion="full"] .headline :is(.category,.sub,.article-description,.byline) {
+    animation:cover-dissolve .55s var(--ease) var(--start,.1s) backwards
+  }
+  .headline .sub {--start:.39s}
+  .headline .article-description {--start:.48s}
+  .headline .byline {--start:.6s}
+  html[data-motion="full"] .headline h1 span {animation:cover-lift .72s var(--ease) .16s backwards}
+  html[data-motion="full"] .headline h1 span:nth-child(2) {animation-delay:.265s}
+  html[data-motion="full"] .headline h1 span:nth-child(n+3) {animation-delay:.37s}
+  html[data-motion="reduced"] .cover-art img {transition:none;transform:none}
+  html[data-motion="reduced"] body::after {opacity:var(--paper-strength); transition:none}
+}
+@keyframes cover-dissolve {from {opacity:0} to {opacity:1}}
+@keyframes cover-lift {from {opacity:0; transform:translateY(.3em)}}
+@keyframes cover-focus {from {scale:1.03} to {scale:1}}
+@media print, (forced-colors:active) {
+  .article-page .article-header {display:block; padding:1rem 0; min-height:0}
+  .article-page .headline {width:auto; margin:0}
+  .article-page .cover-art {position:static; transform:none; width:100%; height:auto; aspect-ratio:auto; margin:0}
+  .article-page .cover-fade {position:static}
+  .article-header .cover-art .article-cover {height:auto; width:auto; max-width:100%; max-height:40vh; filter:none}
+  .article-header::before, .cover-fade::after {display:none}
+  .cover-art,.article-page .cover-fade {-webkit-mask:none; mask:none}
+}
+.article-header.restore-cover::before, .article-header.restore-cover * {animation:none!important}

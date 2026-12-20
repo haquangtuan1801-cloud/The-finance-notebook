@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="Ha Tuan’s finance journal, with notes on managing money, investing and everyday money habits.">
+  <title>The Finance Notebook</title>
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/The-finance-notebook/favicon.ico?v=1">
+  <link rel="icon" type="image/png" sizes="16x16" href="/The-finance-notebook/assets/editorial-f/dark-16.png" data-favicon="-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/The-finance-notebook/assets/editorial-f/dark-32.png" data-favicon="-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/The-finance-notebook/assets/editorial-f/dark-48.png" data-favicon="-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/The-finance-notebook/assets/editorial-f/dark-192.png" data-favicon="-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/The-finance-notebook/assets/editorial-f/dark-512.png" data-favicon="-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/The-finance-notebook/assets/editorial-f/dark-180.png" data-favicon="-180.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/The-finance-notebook/assets/editorial-f/auto.svg" data-favicon=".svg">
+  <link rel="alternate" hreflang="vi" href="/The-finance-notebook/">
+  <link rel="alternate" hreflang="en" href="/The-finance-notebook/en/">
+  <script src="/The-finance-notebook/theme.js?v=3"></script>
+  <script src="/The-finance-notebook/motion.js?v=2"></script>
+  <link rel="stylesheet" href="/The-finance-notebook/assets/fonts/fonts.css">
+  <link rel="preload" as="image" href="/The-finance-notebook/assets/lai-kep-newspaper.jpg">
+  <link rel="stylesheet" href="/The-finance-notebook/style.css?v=10">
+  <link rel="stylesheet" href="/The-finance-notebook/motion.css?v=2">
+  <link rel="stylesheet" href="/The-finance-notebook/scroll-reveal.css?v=8">
+  <link rel="preload" href="/The-finance-notebook/assets/so-tay.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="/The-finance-notebook/home.css">
+  <script>
+    // Choose the duration before the first paint, without a loading gate.
+    (() => {
+      const root = document.documentElement;
+      root.classList.add('entry-managed');
+      // Consume the navbar's one-time destination before native fragment scrolling.
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      const url = new URL(location.href);
+      const reload = performance.getEntriesByType?.('navigation')[0]?.type === 'reload';
+      if (!reload && url.searchParams.get('nav') === 'articles') root.dataset.openArticles = 'true';
+      if (!reload && url.searchParams.get('list') === 'articles') root.dataset.openList = 'true';
+      if (reload || url.hash === '#bai-viet' || root.dataset.openArticles) url.hash = '';
+      url.searchParams.delete('nav');
+      url.searchParams.delete('list');
+      if (url.href !== location.href) history.replaceState(history.state,'',url);
+      if (!url.hash) window.scrollTo({top:0,left:0,behavior:'instant'});
+      function enter() {
+        if (document.hidden || window.notebookMotion?.pending || root.dataset.entrance) return;
+        if (root.dataset.motion !== 'full') { root.dataset.entrance = 'quiet'; return; }
+        let first = !location.hash && !root.dataset.openArticles && !root.dataset.openList;
+        try {
+          first = first && !sessionStorage.getItem('notebook-welcomed');
+          if (first) sessionStorage.setItem('notebook-welcomed','1');
+        } catch {}
+        root.dataset.entrance = first ? 'full' : 'brief';
+      }
+      enter();
+      document.addEventListener('notebook-entered', enter);
+      document.addEventListener('visibilitychange', enter);
+    })();
+  </script>
+  <link rel="stylesheet" href="/The-finance-notebook/quick-actions.css?v=6">
+  <script src="/The-finance-notebook/site-config.js" defer></script>
+  <script src="/The-finance-notebook/site.js?v=8" defer></script>
+  <script src="/The-finance-notebook/quick-actions.js?v=6" defer></script>
+  <script src="/The-finance-notebook/home.js?v=2" defer></script>
+</head>
+<body id="trang-chu" class="notebook">
+<div class="reading-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#noi-dung">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead-row">
+    <a class="brand" href="/The-finance-notebook/en/">The Finance Notebook</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="home-link" href="/The-finance-notebook/en/">Home</a>
+      <a href="/The-finance-notebook/en/?nav=articles#bai-viet">Articles</a>
+      <a href="/The-finance-notebook/en/about/">About Me</a>
+      <a class="support-link" href="/The-finance-notebook/en/#ung-ho">Support</a>
+    </nav>
+    <div class="preferences"><div class="language-switch" role="group" aria-label="Language">
+        <a href="/The-finance-notebook/" lang="vi" hreflang="vi" aria-label="Vietnamese" data-language-target>VI</a>
+        <a href="/The-finance-notebook/en/" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a>
+    </div><button type="button" class="theme-toggle" aria-label="Theme" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <g class="sun"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+            <path class="moon" d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9.2 9.2 0 1 0 10.9 10.9Z"/>
+          </svg>
+        </button></div>
+  </div>
+</header>
+<main id="noi-dung">
+  <section class="shell hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">A finance journal</p>
+      <h1 id="hero-title"><span class="mask"><span>Making sense</span></span> <em class="mask"><span>of money.</span><svg class="ink-stroke" aria-hidden="true" width="360" height="16" viewBox="0 0 360 16" preserveAspectRatio="none"><path pathLength="1" d="M2 13 Q148 -2 355 6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></em></h1>
+      <p>Notes on managing money, investing and the financial decisions we make every day.</p>
+      <div class="hero-links">
+        <a class="button" href="/The-finance-notebook/en/?list=articles" data-contents aria-haspopup="dialog">Explore articles<svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <a class="text-link" href="/The-finance-notebook/en/about/">About Me</a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <a class="book" href="/The-finance-notebook/en/articles/prospect-theory-and-loss-aversion/" aria-label="Read the featured story on loss aversion">
+        <img src="/The-finance-notebook/assets/so-tay.webp" width="1350" height="1000" alt="Open notebook with a chart and a calculator" fetchpriority="high">
+        <span class="book-label">Read featured story<svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span>
+      </a>
+    </figure>
+  </section>
+  <section class="shell spread minute" id="mot-phut" data-lesson="compound" aria-labelledby="minute-title">
+    <div class="lesson-copy">
+      <div data-rise>
+      <h2 class="eyebrow" id="minute-title">Finance in One Minute</h2>
+      <h3>What can time do to your money?</h3>
+      <p>Start with VND 1,000,000 at a fixed rate of 5% a year. Each year, the interest is added to your balance and starts earning interest too.</p>
+      <div class="horizon">
+        <label for="years">Time horizon<strong id="term">20 years</strong></label>
+        <input type="range" id="years" min="1" max="40" step="1" value="20" aria-describedby="balance" aria-valuetext="20 years">
+        <div class="limits" aria-hidden="true"><span>1 year</span><span>40 years</span></div>
+      </div>
+      </div>
+      <a class="read-link" data-rise href="/The-finance-notebook/en/articles/how-compound-interest-works/">Explore Compound Interest<svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+    <figure class="growth" data-rise>
+      <div class="amount-label" id="amount-label">Accumulated balance</div>
+      <output id="balance" for="years" aria-labelledby="amount-label">VND 2,653,298</output>
+      <div class="graph" role="img" aria-label="Balance after 20 years is VND 2,653,298">
+        <div class="plot-box">
+          <span class="level" style="top:86.84%">1 M</span><span class="level" style="top:60.53%">3 M</span><span class="level" style="top:34.21%">5 M</span><span class="level" style="top:7.89%">7 M</span>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" width="100%" height="100%">
+            <defs>
+              <linearGradient id="wash" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".34"/><stop offset="1" stop-color="currentColor" stop-opacity=".025"/></linearGradient>
+              <clipPath id="elapsed"><rect width="50" height="100"/></clipPath>
+            </defs>
+            <polyline class="projection" points="0.0,86.8421 2.5,86.1842 5.0,85.4934 7.5,84.7681 10.0,84.0065 12.5,83.2068 15.0,82.3672 17.5,81.4855 20.0,80.5598 22.5,79.5878 25.0,78.5672 27.5,77.4955 30.0,76.3703 32.5,75.1888 35.0,73.9483 37.5,72.6457 40.0,71.278 42.5,69.8419 45.0,68.334 47.5,66.7507 50.0,65.0882 52.5,63.3426 55.0,61.5097 57.5,59.5852 60.0,57.5645 62.5,55.4427 65.0,53.2148 67.5,50.8756 70.0,48.4194 72.5,45.8403 75.0,43.1323 77.5,40.289 80.0,37.3034 82.5,34.1686 85.0,30.877 87.5,27.4209 90.0,23.7919 92.5,19.9815 95.0,15.9806 97.5,11.7796 100.0,7.3686"/>
+            <g clip-path="url(#elapsed)">
+              <polygon points="0,100 0.0,86.8421 2.5,86.1842 5.0,85.4934 7.5,84.7681 10.0,84.0065 12.5,83.2068 15.0,82.3672 17.5,81.4855 20.0,80.5598 22.5,79.5878 25.0,78.5672 27.5,77.4955 30.0,76.3703 32.5,75.1888 35.0,73.9483 37.5,72.6457 40.0,71.278 42.5,69.8419 45.0,68.334 47.5,66.7507 50.0,65.0882 52.5,63.3426 55.0,61.5097 57.5,59.5852 60.0,57.5645 62.5,55.4427 65.0,53.2148 67.5,50.8756 70.0,48.4194 72.5,45.8403 75.0,43.1323 77.5,40.289 80.0,37.3034 82.5,34.1686 85.0,30.877 87.5,27.4209 90.0,23.7919 92.5,19.9815 95.0,15.9806 97.5,11.7796 100.0,7.3686 100,100" fill="url(#wash)"/>
+              <polyline class="realised" points="0.0,86.8421 2.5,86.1842 5.0,85.4934 7.5,84.7681 10.0,84.0065 12.5,83.2068 15.0,82.3672 17.5,81.4855 20.0,80.5598 22.5,79.5878 25.0,78.5672 27.5,77.4955 30.0,76.3703 32.5,75.1888 35.0,73.9483 37.5,72.6457 40.0,71.278 42.5,69.8419 45.0,68.334 47.5,66.7507 50.0,65.0882 52.5,63.3426 55.0,61.5097 57.5,59.5852 60.0,57.5645 62.5,55.4427 65.0,53.2148 67.5,50.8756 70.0,48.4194 72.5,45.8403 75.0,43.1323 77.5,40.289 80.0,37.3034 82.5,34.1686 85.0,30.877 87.5,27.4209 90.0,23.7919 92.5,19.9815 95.0,15.9806 97.5,11.7796 100.0,7.3686"/>
+            </g>
+          </svg>
+          <span class="year-marker" style="left:50%;top:65.0882%"></span>
+          <span class="ticks"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span></span>
+        </div>
+      </div>
+      <figcaption>Annual balances in millions of VND. The dotted line projects growth beyond the chosen year. This hypothetical example excludes taxes, fees, inflation and additional contributions.</figcaption>
+    </figure>
+  </section>
+  <section id="bai-viet" class="shell library spread" aria-labelledby="library-title">
+    <div class="section-heading" data-rise>
+      <h2 id="library-title">Articles</h2>
+      <div class="filters" role="group" aria-label="Filter articles by topic" hidden>
+        <button type="button" aria-pressed="true" data-filter="all">All topics</button>
+<button type="button" aria-pressed="false" data-filter="quan-ly-tien">Managing money</button>
+<button type="button" aria-pressed="false" data-filter="dau-tu">Investing</button>
+<button type="button" aria-pressed="false" data-filter="thoi-quen">Money habits</button>
+      </div>
+    </div>
+    <p id="filter-status" class="sr-only" role="status"></p>
+    <div class="article-grid" data-active="all">
+      <article data-rise class="article-card article-card--lead" data-category="dau-tu">
+  <a href="/The-finance-notebook/en/articles/prospect-theory-and-loss-aversion/">
+    <div class="card-image full" style="aspect-ratio:2048/1371"><img src="/The-finance-notebook/assets/loss-aversion.jpg" width="2048" height="1371" alt="" loading="lazy"></div>
+    <div class="card-copy">
+      <div class="story-meta"><span class="featured">Featured</span><p class="category" data-topic="dau-tu">Investing</p><span class="read-time">4 min read</span></div>
+      <h3><span>Prospect theory and loss aversion</span><svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+      <p class="card-summary">Why can two investors looking at the same price see a gain and a loss?</p>
+    </div>
+  </a>
+</article>
+<article data-rise class="article-card" data-category="quan-ly-tien">
+  <a href="/The-finance-notebook/en/articles/getting-started-with-a-budget/">
+    <div class="card-image"><img src="/The-finance-notebook/assets/ngan-sach.webp" width="660" height="400" alt="" loading="lazy"></div>
+    <div class="card-copy">
+      <div class="story-meta"><p class="category" data-topic="quan-ly-tien">Managing money</p><span class="read-time">2 min read</span></div>
+      <h3><span>How do you start a budget?</span><svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+      <p class="card-summary">A straightforward way to review your cash flow and plan for next month.</p>
+    </div>
+  </a>
+</article>
+<article data-rise class="article-card" data-category="dau-tu">
+  <a href="/The-finance-notebook/en/articles/how-compound-interest-works/">
+    <div class="card-image compound-thumb"><img src="/The-finance-notebook/assets/lai-kep-hourglass.jpg" width="1770" height="1181" alt="" loading="lazy"></div>
+    <div class="card-copy">
+      <div class="story-meta"><p class="category" data-topic="dau-tu">Finance Fundamentals</p><span class="read-time">16 min read</span></div>
+      <h3><span>Compound Interest: The Power of Compounding</span><svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+      <p class="card-summary">How does time let interest earn interest of its own? From monthly savings to corporate reinvestment, explore what determines the value that builds up over the years.</p>
+    </div>
+  </a>
+</article>
+<article data-rise class="article-card" data-category="thoi-quen">
+  <a href="/The-finance-notebook/en/articles/weekly-spending-review/">
+    <div class="card-image"><img src="/The-finance-notebook/assets/thoi-quen.webp" width="660" height="400" alt="" loading="lazy"></div>
+    <div class="card-copy">
+      <div class="story-meta"><p class="category" data-topic="thoi-quen">Money habits</p><span class="read-time">1 min read</span></div>
+      <h3><span>A 15-minute weekly spending review</span><svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+      <p class="card-summary">Three questions to see where your money went and what to change next week.</p>
+    </div>
+  </a>
+</article>
+    </div>
+  </section>
+  <section class="shell spread paths" id="bat-dau" aria-labelledby="paths-title">
+    <h2 class="section-title" id="paths-title" data-rise>Where should I start?</h2>
+    <div class="path-grid">
+      <a class="path" aria-haspopup="dialog" href="/The-finance-notebook/en/articles/getting-started-with-a-budget/" data-path="quan-ly-tien" data-rise>
+        <div class="path-photo"><img src="/The-finance-notebook/assets/ngan-sach.webp" width="660" height="400" alt="" loading="lazy" decoding="async"></div>
+        <h3>Manage Your Money<svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+        <p>Follow a month of spending and build a budget around your priorities.</p>
+      </a>
+      <a class="path" aria-haspopup="dialog" href="/The-finance-notebook/en/articles/how-compound-interest-works/" data-path="dau-tu" data-rise>
+        <div class="path-photo"><img src="/The-finance-notebook/assets/market-notes.jpg" width="1024" height="763" alt="" loading="lazy" decoding="async"></div>
+        <h3>Understand Investing<svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+        <p>Start with compounding, then see why two investors can read the same price differently.</p>
+      </a>
+      <a class="path" aria-haspopup="dialog" href="/The-finance-notebook/en/articles/weekly-spending-review/" data-path="thinking" data-rise>
+        <div class="path-photo"><img src="/The-finance-notebook/assets/thoi-quen.webp" width="660" height="400" alt="" loading="lazy" decoding="async"></div>
+        <h3>Think About Money<svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+        <p>From everyday spending to the fear of loss, what shapes your choices?</p>
+      </a>
+    </div>
+  </section>
+  <section class="shell spread reflection" id="lua-chon" aria-labelledby="reflection-title">
+    <div data-rise>
+      <h2 id="reflection-title" class="section-title">How do you think about money?</h2>
+      <p id="choice-question">Which of these two options would you choose?</p>
+    </div>
+    <div data-rise>
+      <div class="choice-group" role="group" aria-labelledby="choice-question">
+        <button type="button" aria-pressed="false" aria-controls="response" data-choice="safe"><span>A</span>Receive VND 500,000 with certainty.</button>
+        <button type="button" aria-pressed="false" aria-controls="response" data-choice="chance"><span>B</span>Have a 50% chance of receiving VND 1,000,000 and a 50% chance of receiving nothing.</button>
+      </div>
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <div id="response" hidden>
+          <p data-reply="safe" hidden>With A, you know exactly what you will receive. That certainty may matter if a bill is due soon.</p>
+          <p data-reply="chance" hidden>With B, you accept the possibility of getting nothing for a chance to receive twice as much. Would you choose differently if you needed the money tomorrow?</p>
+          <p>Both options have an expected value of VND 500,000. For B, that is 50% × VND 1,000,000 + 50% × VND 0. Attitudes to risk depend on the circumstances. Neither choice is right for everyone, and one answer cannot measure your risk tolerance.</p>
+        </div>
+      </div>
+      <a class="read-link" href="/The-finance-notebook/en/articles/prospect-theory-and-loss-aversion/">Explore prospect theory and loss aversion<svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </section>
+  <div class="shell closing">
+    <section id="gioi-thieu" class="journal spread" aria-labelledby="journal-title">
+      <figure data-rise><img src="/The-finance-notebook/assets/chan-dung.webp" alt="Portrait of Ha Tuan" width="1280" height="1920" loading="lazy" decoding="async"></figure>
+      <div class="journal-copy" data-rise>
+        <h2 id="journal-title" class="section-title">Behind the Notebook</h2>
+        <p class="intro">I’m Ha Tuan, a Finance student at RMIT Vietnam.</p>
+        <p>I started The Finance Notebook to record and share what I’m learning in class and during my internship. I use familiar examples to explain where financial concepts show up in everyday life.</p>
+<p>I write for anyone interested in finance or curious about personal finance. I hope these notes make everyday money decisions easier to understand, from planning your spending to saving toward a goal.</p>
+        <a class="read-link" href="/The-finance-notebook/en/about/">About Me<svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <p class="editorial-note">These notes are for learning and reference. Everyone has different financial circumstances and goals.</p>
+      </div>
+    </section>
+    <section id="ung-ho" class="support" data-rise aria-labelledby="support-title">
+      <div class="support-copy">
+        <h2 id="support-title">Support the notebook</h2>
+        <p>Every article is free to read. If a piece helped you understand something better, your support gives me more time to read, write and share what I learn.</p>
+      </div>
+      <div class="support-action">
+        <a class="button" id="donation-link" hidden>Support the notebook</a>
+        <p class="support-note" id="donation-note">I’ll add a support link here when it’s ready.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-row">
+    <a class="brand" href="/The-finance-notebook/en/">The Finance Notebook</a>
+    <div class="footer-links">
+      <a href="/The-finance-notebook/en/?list=articles" data-contents aria-haspopup="dialog">Articles</a>
+      <a href="/The-finance-notebook/en/about/">About Me</a>
+      <a href="/The-finance-notebook/en/#gioi-thieu">About the notebook</a>
+      <a href="/The-finance-notebook/en/#ung-ho">Support</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
