@@ -4,7 +4,7 @@
   const motion = window.notebookMotion || matchMedia('(prefers-reduced-motion: reduce)');
   const pointer = matchMedia('(hover: hover) and (pointer: fine)');
   const $ = selector => document.querySelector(selector);
-  const header = $('.masthead'), hero = $('.hero'), book = $('.book');
+  const header = $('.masthead'), hero = $('.hero');
   const progress = $('.reading-progress');
   const library = $('.library'), support = $('.support');
   const nav = [...header.querySelectorAll('.site-nav a')];
@@ -43,7 +43,6 @@
     }
     if (canMove()) {
       if (pointer.matches) document.body.style.setProperty('--depth', (8-16*read)+'px');
-      book.style.setProperty('--drift', Math.min(5,Math.max(0,scrollY*.018))+'px');
     }
   }
   function schedule(){ if (!frame) frame=requestAnimationFrame(draw); }
@@ -57,40 +56,9 @@
   document.fonts?.ready.then(measure);
   draw();
 
-  let panFrame, panX=0, panY=0, turn;
-  function pan() {
-    panFrame=0;
-    book.style.setProperty('--pan-x',panX+'px');
-    book.style.setProperty('--pan-y',panY+'px');
-  }
-  function resetBook() {
-    if (panFrame) cancelAnimationFrame(panFrame);
-    panX=panY=0;
-    pan();
-  }
-  book.addEventListener('pointermove',e=>{
-    if (!canMove() || !pointer.matches || e.pointerType==='touch') return;
-    const bounds=book.getBoundingClientRect();
-    panX=(.5-(e.clientX-bounds.left)/bounds.width)*13;
-    panY=(.5-(e.clientY-bounds.top)/bounds.height)*10;
-    if (!panFrame) panFrame=requestAnimationFrame(pan);
-  },{passive:true});
-  book.addEventListener('pointerleave',resetBook);
-  book.addEventListener('pointercancel',resetBook);
-  pointer.addEventListener?.('change',()=>{resetBook();document.body.style.removeProperty('--depth');schedule()});
-  book.addEventListener('click',event=>{
-    if (!plain(event) || !canMove()) return;
-    event.preventDefault();
-    if (turn) return;
-    book.classList.add('turning');
-    turn=setTimeout(()=>{turn=0;location.assign(book.href)},305);
-  });
-  addEventListener('pagehide',()=>{clearTimeout(turn);turn=0;book.classList.remove('turning')});
+  pointer.addEventListener?.('change',()=>{document.body.style.removeProperty('--depth');schedule()});
   addEventListener('pageshow',event=>{
-    if (event.persisted) {
-      root.dataset.entrance=canMove()?'brief':'quiet';
-      book.classList.remove('turning');
-    }
+    if (event.persisted) root.dataset.entrance=canMove()?'brief':'quiet';
     measure();
   });
 
@@ -141,8 +109,6 @@
         if (node.classList.contains('waiting')) node.classList.remove('waiting');
         else if (node.matches('.arrived,.lined')) {node.dataset.seen='true'; node.classList.remove('arrived','lined');}
       }
-      resetBook();
-      book.style.removeProperty('--drift');
       document.body.style.removeProperty('--depth');
     } else if (!document.querySelector('.motion-welcome')) observe();
     schedule();
@@ -254,4 +220,234 @@
       measure();
     });
   }
+  // The library is the catalogue for this edition. Filtering it doesn't unpublish a story.
+  const showcase = $('.showcase');
+  if (!showcase) return;
+  const grid = library.querySelector('.article-grid');
+  const find = selector => showcase.querySelector(selector);
+  const story = find('.showcase-story'), images = find('.showcase-images');
+  const steps = find('.showcase-steps'), count = find('.showcase-count');
+  const autoplay = find('.autoplay'), status = find('.showcase-status');
+  const interval = 6000;
+  const slideKey = 'notebook-language-story';
+  const pad = n => String(n).padStart(2,'0');
+  let stories = [], index = -1, target = -1, generation = 0;
+  let paused = false, hovered = false, visible = !('IntersectionObserver' in window);
+  let timer = null, started, remaining = interval, gesture, suppressClick = false;
+  let translation;
+  try {
+    translation = JSON.parse(sessionStorage.getItem(slideKey));
+    sessionStorage.removeItem(slideKey);
+  } catch {}
+  document.addEventListener('click', event => {
+    const language = event.target.closest('.language-switch [data-language-target]');
+    if (!language || !plain(event) || !stories[index]) return;
+    try {
+      sessionStorage.setItem(slideKey,JSON.stringify({
+        lang:language.hreflang, key:stories[index].key, paused, at:Date.now()
+      }));
+    } catch {}
+  });
+  function stopClock() {
+    if (timer !== null) {
+      clearTimeout(timer);
+      timer = null;
+      remaining = Math.max(0,remaining - (performance.now() - started));
+    }
+    showcase.removeAttribute('data-running');
+  }
+  function syncClock() {
+    const run = stories.length > 1 && index >= 0 && index === target && canMove() && !paused &&
+      visible && !document.hidden && !hovered && !gesture && !showcase.contains(document.activeElement) &&
+      !document.querySelector('dialog[open]');
+    if (!run) return stopClock();
+    if (timer !== null) return;
+    started = performance.now();
+    showcase.setAttribute('data-running','');
+    timer = setTimeout(() => select(index+1,false),remaining);
+  }
+  function syncControl() {
+    autoplay.hidden = !canMove();
+    const label = paused ? (english?'Play slideshow':'Phát trình chiếu') :
+      (english?'Pause slideshow':'Tạm dừng trình chiếu');
+    autoplay.setAttribute('aria-label',label);
+    autoplay.title = label;
+    autoplay.toggleAttribute('data-paused',paused);
+    syncClock();
+  }
+  function textNode(cls, value) {
+    const node = document.createElement('span');
+    node.className = cls;
+    node.textContent = value;
+    return node;
+  }
+  function select(n, manual = true) {
+    if (!stories.length) return;
+    stopClock();
+    target = (n + stories.length) % stories.length;
+    const item = stories[target];
+    const visit = ++generation;
+    const picture = new Image();
+    picture.alt = '';
+    picture.draggable = false;
+    picture.decoding = 'async';
+    picture.fetchPriority = index < 0 ? 'high' : 'auto';
+    picture.style.objectPosition = item.focus;
+    picture.src = item.src;
+    function display() {
+      if (visit !== generation) return;
+      const previous = images.lastElementChild;
+      const layer = document.createElement('span');
+      layer.className = 'showcase-layer';
+      layer.dataset.story = item.key;
+      layer.append(picture);
+      if (previous && canMove()) {
+        // One opaque outgoing picture under the incoming fade prevents a dark flash.
+        images.querySelector('.leaving')?.remove();
+        previous.classList.remove('entering');
+        previous.classList.add('leaving');
+        layer.classList.add('entering');
+        images.append(layer);
+        layer.addEventListener('animationend',e=>{
+          if (e.target === layer) previous.remove();
+        });
+      } else images.replaceChildren(layer);
+      index = target;
+      story.href = item.href;
+      const meta = textNode('showcase-meta','');
+      meta.append(textNode('showcase-category',item.category),textNode('showcase-time',item.time));
+      find('.showcase-copy').replaceChildren(meta,textNode('showcase-title',item.title));
+      find('#showcase-summary').textContent = item.description;
+      count.replaceChildren(textNode('current',pad(index+1)),document.createTextNode(' / '+pad(stories.length)));
+      for (const [i,button] of [...steps.children].entries()) {
+        if (i === index) button.setAttribute('aria-current','true');
+        else button.removeAttribute('aria-current');
+      }
+      const current = steps.children[index];
+      current.replaceChildren(document.createElement('span'));
+      if (steps.scrollWidth > steps.clientWidth) {
+        steps.scrollLeft = current.offsetLeft - (steps.clientWidth-current.offsetWidth)/2;
+      }
+      if (manual) status.textContent = (index+1)+' / '+stories.length+' · '+item.title;
+      remaining = interval;
+      syncClock();
+    }
+    if (index < 0 || picture.complete || !picture.decode) display();
+    else picture.decode().then(display,display);
+  }
+  function catalogue() {
+    const selected = stories[index]?.key;
+    stopClock();
+    generation++;
+    stories = [...grid.querySelectorAll('.article-card')].flatMap(card=>{
+      const link = card.querySelector('a[href]'), image = card.querySelector('.card-image img[src]');
+      const read = selector => card.querySelector(selector)?.textContent.trim() || '';
+      const title = read('h3');
+      if (!link || !image || !title) return [];
+      const published = Date.parse(card.dataset.published || card.querySelector('time')?.dateTime);
+      return [{
+        key:card.dataset.story || image.src, href:link.href, src:image.src,
+        title, description:read('.card-summary'), category:read('.category'), time:read('.read-time'),
+        focus:card.dataset.focus || '50% 50%',
+        // Undated new cards go first. Equal dates keep editorial order.
+        date:Number.isFinite(published) ? published : Number.MAX_SAFE_INTEGER
+      }];
+    }).sort((a,b)=>b.date-a.date);
+    showcase.hidden = !stories.length;
+    find('.showcase-bar').hidden = stories.length < 2;
+    if (!stories.length) { index = target = -1; return; }
+    steps.replaceChildren(...stories.map((item,i)=>{
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label',(i+1)+' · '+item.title);
+      button.addEventListener('click',()=>select(i));
+      return button;
+    }));
+    const translated = translation?.lang === root.lang && Date.now()-translation.at < 60000;
+    const wanted = translated ? translation.key : selected;
+    if (translated) paused = translation.paused;
+    translation = null;
+    const start = Math.max(0,stories.findIndex(item=>item.key === wanted));
+    if (index < 0) {
+      const preload = document.createElement('link');
+      preload.rel = 'preload';
+      preload.as = 'image';
+      preload.href = stories[start].src;
+      preload.fetchPriority = 'high';
+      document.head.append(preload);
+    }
+    select(start,false);
+    syncControl();
+  }
+  catalogue();
+  new MutationObserver(catalogue).observe(grid,{
+    subtree:true, childList:true, characterData:true, attributes:true,
+    attributeFilter:['src','href','data-story','data-focus','data-published','datetime']
+  });
+
+  find('.previous').addEventListener('click',()=>select(target-1));
+  find('.next').addEventListener('click',()=>select(target+1));
+  autoplay.addEventListener('click',()=>{ paused = !paused; syncControl(); });
+  showcase.addEventListener('keydown',event=>{
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
+    const keys = {ArrowLeft:target-1,ArrowRight:target+1,Home:0,End:stories.length-1};
+    if (!Object.hasOwn(keys,event.key)) return;
+    event.preventDefault();
+    select(keys[event.key]);
+    if (steps.contains(event.target)) steps.children[target].focus({preventScroll:true});
+  });
+  // Pointer use should not leave a button focused and suspend playback indefinitely.
+  showcase.addEventListener('mousedown',e=>{if (!e.button) e.preventDefault()});
+  showcase.addEventListener('pointerenter',e=>{
+    if (e.pointerType === 'mouse') { hovered = true; syncClock(); }
+  });
+  showcase.addEventListener('pointerleave',e=>{
+    if (e.pointerType === 'mouse') { hovered = false; syncClock(); }
+  });
+  showcase.addEventListener('focusin',stopClock);
+  showcase.addEventListener('focusout',()=>queueMicrotask(syncClock));
+  story.addEventListener('pointerdown',event=>{
+    if (!event.isPrimary || event.button !== 0) return;
+    suppressClick = false;
+    gesture = {id:event.pointerId, x:event.clientX, y:event.clientY};
+    story.setPointerCapture?.(event.pointerId);
+    stopClock();
+  });
+  story.addEventListener('pointermove',event=>{
+    if (gesture?.id === event.pointerId && Math.abs(event.clientX-gesture.x)>9) suppressClick = true;
+  });
+  function finishGesture(event) {
+    if (gesture?.id !== event.pointerId) return;
+    const dx = event.clientX-gesture.x, dy = event.clientY-gesture.y;
+    gesture = null;
+    if (event.type === 'pointerup' && Math.abs(dx)>Math.max(32,Math.abs(dy)*1.25)) {
+      suppressClick = true;
+      select(target+(dx<0 ? 1 : -1));
+    }
+    syncClock();
+  }
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) story.addEventListener(type,finishGesture);
+  story.addEventListener('click',event=>{
+    if (suppressClick && event.detail) event.preventDefault();
+    suppressClick = false;
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry])=>{
+      visible = entry.isIntersecting && entry.intersectionRatio >= .15;
+      syncClock();
+    },{threshold:[0,.15]}).observe(showcase);
+  }
+  document.addEventListener('visibilitychange',syncClock);
+  document.addEventListener('close',syncClock,true);
+  document.addEventListener('toggle',event=>{if(event.target.matches('dialog')) syncClock();},true);
+  document.addEventListener('notebook-entered',syncControl);
+  motion.addEventListener?.('change',()=>{
+    if (!canMove()) {
+      images.querySelector('.leaving')?.remove();
+      remaining = interval;
+    }
+    syncControl();
+  });
+  addEventListener('pagehide',stopClock);
+  addEventListener('pageshow',syncClock);
 })();
