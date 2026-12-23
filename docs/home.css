@@ -399,3 +399,15 @@
   .showcase-steps button::before {background:ButtonText}
   .showcase-steps button[aria-current] {outline:1px solid Highlight;outline-offset:-4px}
 }
+
+/* Keep the low pocket watch above the weekly story's caption. */
+.notebook .showcase-layer[data-story=weekly] img {
+  height:70%;transform-origin:58% 64%;
+  -webkit-mask-image:linear-gradient(black 75%,transparent);
+  mask-image:linear-gradient(black 75%,transparent)
+}
+.notebook .path[data-path=thinking] .path-photo img {object-position:56% 62%}
+html:lang(en) .showcase-layer[data-story=weekly] img {height:63%}
+html:lang(en) .showcase-story:has(.showcase-layer[data-story=weekly]:last-child) .showcase-title {
+  font-size:clamp(1.05rem,5.7cqi,2.25rem)
+}
